@@ -1867,3 +1867,51 @@ header
     animation: none;
   }
 }
+
+/* =========================================================
+   MENU MOBILE : panneau plein écran sous l'en-tête (remplace l'ancien déploiement coupé)
+   ========================================================= */
+#mobile-menu {
+  position: fixed;
+  top: var(--header-h, 64px);
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: auto;
+  max-height: none !important;
+  z-index: 45;
+  background: #fff;
+  border-radius: 0;
+  box-shadow: none;
+  padding: 12px 16px calc(28px + env(safe-area-inset-bottom, 0px));
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  -webkit-overflow-scrolling: touch;
+  clip-path: none !important;
+  opacity: 0;
+  visibility: hidden;
+  translate: 0 -10px;
+  transition:
+    opacity 0.25s ease,
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s linear 0.3s;
+}
+#mobile-menu.is-open {
+  opacity: 1;
+  visibility: visible;
+  translate: 0 0;
+  transition:
+    opacity 0.25s ease,
+    translate 0.3s cubic-bezier(0.22, 1, 0.36, 1),
+    visibility 0s;
+}
+body::before {
+  display: none;
+} /* plus besoin du voile : le panneau est plein */
+body.menu-open #mobile-bar {
+  translate: 0 110%;
+} /* on cache la barre du bas quand le menu est ouvert */
+body.menu-open #back-to-top {
+  opacity: 0;
+  visibility: hidden;
+}

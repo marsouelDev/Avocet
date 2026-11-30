@@ -3,7 +3,7 @@
   const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
   const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
-  /* ---------- 1. Entrée du hero ---------- */
+  /* Entrée du hero */
   const hero = $("main > section:first-of-type");
   if (hero) {
     const left = $(".lg\\:col-span-8", hero);
@@ -26,7 +26,7 @@
   const formBtn = $('#contactForm button[type="submit"]');
   if (formBtn) formBtn.classList.add("shine");
 
-  /* ---------- 2. Apparition au défilement ---------- */
+  /*  Apparition au défilement  */
   const targets = [];
   const add = (sel, opts = {}) => {
     $$(sel).forEach((el, i) => {
@@ -84,7 +84,7 @@
     }
   });
 
-  /* ---------- 3. Compteurs animés ---------- */
+  /*  Compteurs animés */
   const counters = $$("section.relative.z-20 .font-display")
     .map((el) => {
       const m = el.textContent.trim().match(/^(\D*)(\d+)(\D*)$/);
@@ -106,7 +106,7 @@
     requestAnimationFrame(tick);
   };
 
-  /* ---------- Observer ---------- */
+  /*  Observer  */
   if (reduce || !("IntersectionObserver" in window)) {
     targets.forEach((t) => t.classList.add("is-visible"));
   } else {
@@ -153,7 +153,7 @@
     bars.forEach((b) => io2.observe(b));
   }
 
-  /* ---------- 4. Barre de progression + retour en haut + menu ---------- */
+  /*  Barre de progression + retour en haut + menu  */
   const progress = document.createElement("div");
   progress.id = "scroll-progress";
   document.body.appendChild(progress);
@@ -221,7 +221,7 @@
   window.addEventListener("scroll", onScroll, { passive: true });
   onScroll();
 
-  /* ---------- 5. Formulaire : message de confirmation ---------- */
+  /*  Formulaire : message de confirmation  */
   const form = $("#contactForm");
   const successMsg = $("#formSuccess");
   if (form && successMsg) {
@@ -233,7 +233,7 @@
     });
   }
 
-  /* ---------- 6. Menu mobile (hamburger animé + sous-menus pour chaque section) ---------- */
+  /*  Menu mobile (hamburger animé + sous-menus pour chaque section)  */
   const actions = $("header .flex.items-center.gap-4");
   if (header && actions) {
     // Identifiants sur les blocs de la page pour pouvoir y accéder depuis le menu
@@ -278,7 +278,6 @@
         href: "#services",
         label: "Services",
         icon: "design_services",
-        open: true,
         subs: [
           ["fact_check", "Audit QHSE & Diagnostics", "#service-1"],
           ["support_agent", "Conseil & Accompagnement SMI", "#service-2"],
@@ -402,7 +401,7 @@
       '<a class="m-btn call" href="tel:+237696559029"><span class="material-symbols-outlined" style="font-size:20px">call</span>Appeler</a>' +
       '<a class="m-btn wa" href="https://wa.me/237696559029" target="_blank" rel="noopener noreferrer"><span class="material-symbols-outlined" style="font-size:20px">chat</span>WhatsApp</a>' +
       "</div>";
-    header.appendChild(menu);
+    document.body.appendChild(menu); // hors de l'en-tête (le flou de l'en-tête casse le positionnement fixe)
 
     // Accordéon : une seule section dépliée à la fois
     const groups = $$(".m-group", menu);
@@ -417,7 +416,15 @@
       });
     });
 
+    const syncHeaderHeight = () =>
+      document.documentElement.style.setProperty(
+        "--header-h",
+        header.offsetHeight + "px",
+      );
+    syncHeaderHeight();
+    window.addEventListener("resize", syncHeaderHeight);
     const setOpen = (open) => {
+      if (open) syncHeaderHeight();
       menu.classList.toggle("is-open", open);
       toggle.classList.toggle("is-open", open);
       toggle.setAttribute("aria-expanded", String(open));
@@ -445,7 +452,7 @@
     });
   }
 
-  /* ---------- 7. Compléments mobile ---------- */
+  /*  Compléments mobile  */
   // Chargement différé des images hors hero (économie de données)
   $$("img").forEach((img) => {
     if (hero && hero.contains(img)) return;
