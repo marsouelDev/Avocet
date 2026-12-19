@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta content="width=device-width, initial-scale=1.0" name="viewport">
   <meta content="web_standard" name="shell-type">
-  <title>AVOCET QHSE Consulting</title>
+  <title>AVOCET QHSE Consulting - Cabinet d'Audit, Conseil et Formation</title>
   <link href="https://fonts.googleapis.com" rel="preconnect">
   <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect">
   <link
@@ -1052,11 +1052,14 @@
                   d'AVOCET QHSE Consulting.</label>
               </div>
               <button
+                id="submitBtn"
+                onclick="envoyerWhatsApp(event)"
                 class="w-full py-4 rounded-xl bg-secondary-container hover:bg-secondary text-white font-bold text-base shadow-xl shadow-orange-500/25 transition-all flex items-center justify-center gap-2 transform hover:-translate-y-0.5"
-                type="submit">
+                type="button">
                 <span class="material-symbols-outlined text-[20px]">send</span>
                 <span>Envoyer ma Demande de Diagnostic</span>
               </button>
+
               <div
                 class="hidden p-4 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-800 text-xs font-medium text-center"
                 id="formSuccess">Merci ! Votre demande a bien été transmise à notre équipe technique. Un auditeur vous
@@ -1148,6 +1151,7 @@
   </footer>
 
   <script src="js/main.js"></script>
+  <script src="js/diagnostique.js"></script>
 </body>
 
 </html>

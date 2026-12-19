@@ -1,0 +1,10 @@
+# Secrets : ne JAMAIS envoyer sur GitHub
+.env
+
+# Fichiers automatiques
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db
+node_modules/
+.vscode/
